@@ -237,4 +237,4 @@ szívesen fogadjuk ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Licenc
 
-MIT – lásd a [LICENSE](LICENSE) fájlt. Copyright © 2026 Alexandru-Ionuț Chiuță (Alexio).
+Apache-2.0 – lásd a [LICENSE](LICENSE) fájlt. Copyright © 2026 Alexandru-Ionuț Chiuță (Alexio).

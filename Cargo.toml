@@ -6,7 +6,7 @@ members = ["crates/germen-core", "crates/germen-studio", "crates/germen-cli"]
 version = "0.6.0"
 edition = "2024"
 rust-version = "1.95"
-license = "MIT"
+license = "Apache-2.0"
 authors = ["Alexio <alexio@trom.tf>"]
 repository = "https://github.com/chiuta/GERMEN"
 
