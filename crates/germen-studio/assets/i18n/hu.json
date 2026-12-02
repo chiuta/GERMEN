@@ -292,7 +292,7 @@
   "about.buildRelease": "Optimalizált",
   "about.buildDebug": "Fejlesztői változat (lassú)",
   "about.credits": "Készítők",
-  "about.creditsText": "A GERMEN szabad szoftver MIT licenc alatt, Rust nyelven írva. Alexio készíti a trade-free mozgalom szellemében.",
+  "about.creditsText": "A GERMEN szabad szoftver Apache-2.0 licenc alatt, Rust nyelven írva. Alexio készíti a trade-free mozgalom szellemében.",
   "train.title": "Modell tanítása",
   "train.lede": "Adj a GERMEN-nek egy szöveget, és az a semmiből felnevel egy kis nyelvi modellt ezen a gépen. Semmi sem hagyja el.",
   "train.name.title": "Név",

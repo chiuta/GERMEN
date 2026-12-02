@@ -36,4 +36,4 @@ community benchmarks. A benchmark from your own computer
 
 ## License
 
-By contributing you agree that your contribution is licensed under the MIT License of this project.
+By contributing you agree that your contribution is licensed under the Apache-2.0 License of this project.

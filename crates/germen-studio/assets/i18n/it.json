@@ -292,7 +292,7 @@
   "about.buildRelease": "Ottimizzato",
   "about.buildDebug": "Versione di sviluppo (lenta)",
   "about.credits": "Crediti",
-  "about.creditsText": "GERMEN è software libero con licenza MIT, scritto in Rust. È realizzato da Alexio nello spirito del movimento trade-free.",
+  "about.creditsText": "GERMEN è software libero con licenza Apache-2.0, scritto in Rust. È realizzato da Alexio nello spirito del movimento trade-free.",
   "train.title": "Addestra un modello",
   "train.lede": "Dai un testo a GERMEN e lui fa crescere un piccolo modello di linguaggio dal nulla, su questo computer. Niente ne esce.",
   "train.name.title": "Nome",

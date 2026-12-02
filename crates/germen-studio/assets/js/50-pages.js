@@ -895,7 +895,7 @@ function PageAbout() {
       h('section.plate', shortcutsTable()),
       h('section.plate', h('div.plate-h', h('h2', t('about.credits'))),
         h('p', t('about.creditsText')),
-        h('p.sans.muted', 'MIT · Alexio · ', h('a', { href: 'https://trom.tf', target: '_blank', rel: 'noopener noreferrer' }, 'trom.tf'))),
+        h('p.sans.muted', 'Apache-2.0 · Alexio · ', h('a', { href: 'https://trom.tf', target: '_blank', rel: 'noopener noreferrer' }, 'trom.tf'))),
     );
   }
   draw();

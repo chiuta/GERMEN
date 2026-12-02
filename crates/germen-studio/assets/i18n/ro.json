@@ -292,7 +292,7 @@
   "about.buildRelease": "Optimizat",
   "about.buildDebug": "Versiune de dezvoltare (lentă)",
   "about.credits": "Autor și licență",
-  "about.creditsText": "GERMEN este software liber sub licența MIT, scris în Rust. E făcut de Alexio, în spiritul mișcării trade-free.",
+  "about.creditsText": "GERMEN este software liber sub licența Apache-2.0, scris în Rust. E făcut de Alexio, în spiritul mișcării trade-free.",
   "train.title": "Antrenează un model",
   "train.lede": "Dă-i lui GERMEN un text și el crește un model de limbaj mic din nimic, pe acest calculator. Nimic nu iese de aici.",
   "train.name.title": "Nume",
