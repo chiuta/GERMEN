@@ -12,6 +12,10 @@ All notable changes to GERMEN are listed here. The format follows
   are closed. After editing an inline `<script>` of the page, recompute its hash in the `<meta>`.
 - CI: every GitHub Action is pinned to the full commit SHA of the version in use.
 
+### Added
+- Presentation page: canonical address, Open Graph address/site/locale, `twitter:card`, referrer policy and a
+  `SoftwareApplication` JSON-LD block; `robots.txt` and `sitemap.xml` for germen.chiuta.ro.
+
 ## [0.6.0] — 2026-11-18
 
 A fourth round of the adversarial audit, this time **against independent implementations**: the network, the
