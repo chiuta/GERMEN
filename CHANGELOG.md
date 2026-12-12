@@ -6,6 +6,12 @@ All notable changes to GERMEN are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+- The presentation page (`index.html`) now carries a Content-Security-Policy: scripts run only by SHA-256 hash
+  (no `unsafe-inline`, no external script), nothing is fetched from the network, `base-uri` and `form-action`
+  are closed. After editing an inline `<script>` of the page, recompute its hash in the `<meta>`.
+- CI: every GitHub Action is pinned to the full commit SHA of the version in use.
+
 ## [0.6.0] — 2026-11-18
 
 A fourth round of the adversarial audit, this time **against independent implementations**: the network, the
