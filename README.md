@@ -236,3 +236,7 @@ Verificări rulate local (18 dec. 2026):
 - cargo fmt --check: ok; clippy și test: nerulate (depășire de timp în mediul de verificare).
 - `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
+
+## Audit dependențe (cargo audit, 2026-12-18)
+
+`cargo update`: rezolvate serde_json și url. **Rămân** (necesită salt major, nefăcut automat): `zip 0.6.6` → ≥9.0.5 (RUSTSEC-2026-0367/0368/0369/0429/0545/0548) și `zstd-safe 5.0.2` → ≥7.4/8.2 (RUSTSEC-2026-0400/0403); `paste` nemenținut.
