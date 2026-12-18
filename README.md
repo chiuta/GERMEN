@@ -228,3 +228,11 @@ See [CHANGELOG.md](CHANGELOG.md), [docs/PLAN.md](docs/PLAN.md), [docs/AUDIT.md](
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE). Copyright © 2026 Alexandru-Ionuț Chiuță (Alexio).
+
+## Calitate și securitate
+
+Verificări rulate local (18 dec. 2026):
+
+- cargo fmt --check: ok; clippy și test: nerulate (depășire de timp în mediul de verificare).
+- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
