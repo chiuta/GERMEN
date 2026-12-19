@@ -252,6 +252,18 @@ from the sandbox; the corrected workflow ran on GitHub (commit `9fa10b2`, green)
 advisories in `Cargo.lock`, 16 of them about three crates that are never compiled (`chrono`, `zip`,
 `zstd-safe`), one notice about a compiled crate (`paste`, unmaintained) and none that applies.
 
+**Follow-up of A-20 (2026-12-19).** `cargo audit` 0.23.0 against 1,662 advisories listed the same seven
+vulnerabilities (`zip` 0.6.6 ×6, `zstd-safe` 5.0.2) and ten warnings, in 786 crates. They could not be
+fixed by raising a version in `Cargo.toml`: `zip` and `zstd-safe` are not dependencies of GERMEN, they
+enter `Cargo.lock` through a *weak* feature (`burn-tch?/std`) of `burn-dispatch`, and Burn 0.22.1 pins
+`tch ^0.22`, which needs `zip ^0.6`. `patches/burn-tch`, an empty crate used through
+`[patch.crates-io]`, now keeps Burn's LibTorch backend and the 22 crates only it needs out of the lock
+file (764 crates): 0 vulnerabilities and two notices, `paste` (compiled) and `chrono` (lock only). The
+compiled graph is unchanged: `cargo tree --target all -e normal,build` lists the same crates, and the five
+test executables are byte-for-byte those built before the patch. The patch goes away with Burn 0.23, whose
+`burn-dispatch` no longer names `burn-tch` (only `0.23.0-pre.3` exists today; resolving it, without
+building it, gives the same audit result).
+
 **Added without a finding.** `damaged_weight_files_are_errors_not_crashes` (six kinds of damaged
 `weights.bpk`) and `a_run_with_a_tiny_context_still_ends_with_its_sample` are regression tests that
 revealed no defect in the current code; they were not run against 0.2.0.

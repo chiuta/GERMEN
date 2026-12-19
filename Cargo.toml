@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
 members = ["crates/germen-core", "crates/germen-studio", "crates/germen-cli"]
+# A stand-in crate used only through `[patch.crates-io]` below; it is not part of the workspace.
+exclude = ["patches/burn-tch"]
 
 [workspace.package]
 version = "0.6.0"
@@ -30,3 +32,8 @@ inherits = "release"
 lto = "fat"
 codegen-units = 1
 strip = true
+
+# See patches/burn-tch/Cargo.toml: keeps Burn's never-built LibTorch backend (and its `zip`/`zstd` crates,
+# which have advisories) out of Cargo.lock. The compiled dependency graph is unchanged.
+[patch.crates-io]
+burn-tch = { path = "patches/burn-tch" }

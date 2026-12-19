@@ -231,12 +231,17 @@ Apache-2.0 — see [LICENSE](LICENSE). Copyright © 2026 Alexandru-Ionuț Chiuț
 
 ## Calitate și securitate
 
-Verificări rulate local (18 dec. 2026):
+Verificări rulate local (19 dec. 2026, Rust 1.97.0, cargo-audit 0.23.0):
 
-- cargo fmt --check: ok; clippy și test: nerulate (depășire de timp în mediul de verificare).
-- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- `cargo fmt --all --check`: ok. `cargo clippy --workspace --all-targets -- -D warnings`: ok.
+- `cargo test --workspace` (build de depanare, VM cu 2 vCPU încărcat): 250 trec, 1 ignorat, 1 eșuează: `bpe::tests::text_without_blanks_trains_and_encodes_in_linear_time` depășește limita de 20 s (34 s) în build de depanare; eșuează identic înainte și după modificările din 19 dec.; CI-ul rulează testele cu `--release`.
+- `cargo audit`: vezi mai jos.
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
 
-## Audit dependențe (cargo audit, 2026-12-18)
+## Audit dependențe (cargo audit 0.23.0, 2026-12-19)
 
-`cargo update`: rezolvate serde_json și url. **Rămân** (necesită salt major, nefăcut automat): `zip 0.6.6` → ≥9.0.5 (RUSTSEC-2026-0367/0368/0369/0429/0545/0548) și `zstd-safe 5.0.2` → ≥7.4/8.2 (RUSTSEC-2026-0400/0403); `paste` nemenținut.
+**Înainte** (baza de date RustSec cu 1.662 de advisory-uri, 786 de crate-uri în `Cargo.lock`): 7 vulnerabilități (`zip 0.6.6` ×6: RUSTSEC-2026-0367/0368/0369/0429/0545/0548; `zstd-safe 5.0.2` ×1: RUSTSEC-2026-0403) și 10 avertismente (alte 8 pentru `zstd-safe`, plus `chrono` și `paste` nemenținute). **Acum** (764 de crate-uri): **0 vulnerabilități**, 2 avertismente.
+
+`zip` și `zstd-safe` nu sunt dependențe ale GERMEN și nu se compilează niciodată: erau în `Cargo.lock` doar prin `burn-tch` → `tch 0.22` → `zip 0.6` → `zstd`, backend-ul opțional LibTorch al lui Burn (o „weak feature” a lui `burn-dispatch`, pe care Cargo o trece în lockfile fără s-o activeze). Burn 0.22.1 cere `tch ^0.22`, iar `tch 0.22` cere `zip ^0.6`: niciun upgrade în `Cargo.toml` nu ajunge la `zip` ≥ 9 / `zstd-safe` ≥ 7.4. Soluția: `patches/burn-tch` (un crate gol, legat prin `[patch.crates-io]`) scoate din lockfile 22 de crate-uri folosite doar de acel backend (`tch`, `torch-sys`, `zip`, `zstd`, `zstd-safe`, `zstd-sys`, `ureq` ș.a.; 786 → 764). Graful compilat este neschimbat (`cargo tree --target all`: aceleași crate-uri) și cele 5 executabile de test sunt identice bit cu bit cu cele de dinainte. Patch-ul se șterge la trecerea la Burn 0.23 (azi doar `0.23.0-pre.3`, unde `burn-dispatch` nu mai numește `burn-tch`; cu `=0.23.0-pre.3` lockfile-ul rezolvat, fără compilare, dă același rezultat: 0 vulnerabilități, aceleași 2 avertismente).
+
+**Rămân** (fără versiune corectată): `paste 1.0.15` nemenținut (RUSTSEC-2024-0436; se compilează, ca proc-macro în `burn-dispatch`, `gemm`, `pulp`, `macerator`) și `chrono 0.4.46` nemenținut (RUSTSEC-2026-0543; doar în `Cargo.lock`, prin `turso`, opțional în `cubecl-environment`; nu se compilează). `scripts/audit_graph.py` (folosit de CI) confirmă: niciun advisory nu privește un crate compilat în afară de avertismentul `paste`.

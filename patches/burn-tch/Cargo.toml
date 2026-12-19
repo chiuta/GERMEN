@@ -1,0 +1,19 @@
+# Empty stand-in for Burn's `burn-tch` (the LibTorch backend). GERMEN never builds that backend, but
+# Cargo.lock lists it (a weak feature of `burn-dispatch`), and with it `tch`, `torch-sys`, `zip 0.6` and
+# `zstd-safe 5`, which carry known advisories. Burn 0.22.1 pins `tch ^0.22`, so no Cargo.toml upgrade can
+# reach a fixed `zip`; this stub keeps them out of the lock file. Remove it (and the `[patch.crates-io]`
+# entry in the root Cargo.toml) when moving to Burn 0.23, where `burn-dispatch` no longer names `burn-tch`.
+[package]
+name = "burn-tch"
+version = "0.22.1"
+edition = "2024"
+license = "Apache-2.0"
+description = "Empty stand-in for Burn's LibTorch backend, which GERMEN does not build"
+publish = false
+
+# The features that `burn-dispatch` forwards to `burn-tch?/...`.
+[features]
+default = ["std"]
+doc = []
+std = []
+tracing = []
