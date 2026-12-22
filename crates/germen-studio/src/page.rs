@@ -134,7 +134,15 @@ pub(crate) fn build() -> Page {
 
 /// The demonstration page: one file that replays a recorded training, with no program behind it.
 pub(crate) fn demo_html() -> String {
-    assemble(Mode::Demo).html
+    let page = assemble(Mode::Demo);
+    // Nobody serves this file with headers, so its policy travels inside it (`frame-ancestors`
+    // has no effect in a meta tag and would only log a warning).
+    let csp = page.csp.replace(" frame-ancestors 'none';", "");
+    page.html.replacen(
+        "<meta charset=\"utf-8\">",
+        &format!("<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\">"),
+        1,
+    )
 }
 
 fn assemble(mode: Mode) -> Page {
